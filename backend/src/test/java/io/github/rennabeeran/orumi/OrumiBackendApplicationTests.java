@@ -1,10 +1,10 @@
-package io.github.rennabeeran.fintrack;
+package io.github.rennabeeran.orumi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class FintrackBackendApplicationTests {
+class OrumiBackendApplicationTests {
 
 	@Test
 	void contextLoads() {

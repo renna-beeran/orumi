@@ -1,8 +1,10 @@
-# FinTrack
+# Orumi
 
-AI-powered personal finance tracker — imports bank statements, auto-categorises spending, tracks budgets, and flags money leaks like forgotten subscriptions and duplicate charges.
+**Grow as individuals. Thrive together.**
 
-> Status: in development
+A shared planning and scoring app for couples: plan as a team, track your progress and review it together. The name comes from the Malayalam *orumichu*, "together".
+
+> Status: in development. Project setup is done; features are being added one session at a time.
 
 ## Tech stack
 - **Backend:** Java 21, Spring Boot 4, Spring Data JPA, MySQL 8.4
@@ -17,8 +19,8 @@ AI-powered personal finance tracker — imports bank statements, auto-categorise
 ## Run locally
 1. Create a `.env` file in the project root with:
 
-        MYSQL_DATABASE=fintrack
-        MYSQL_USER=fintrack
+        MYSQL_DATABASE=orumi
+        MYSQL_USER=orumi
         MYSQL_PASSWORD=your_password
         MYSQL_ROOT_PASSWORD=your_root_password
 
