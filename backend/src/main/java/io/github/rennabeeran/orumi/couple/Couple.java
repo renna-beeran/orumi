@@ -20,4 +20,16 @@ public class Couple {
     private Instant createdAt;
 
     public Couple() {}
+
+    public Long getId() {
+        return id;
+    }
+
+    public CoupleStatus getStatus() {
+        return status;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

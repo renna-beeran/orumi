@@ -25,4 +25,16 @@ public class CoupleMember {
         this.couple = couple;
         this.user = user;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Couple getCouple() {
+        return couple;
+    }
+
+    public User getUser() {
+        return user;
+    }
 }
