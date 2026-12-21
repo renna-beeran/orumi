@@ -9,8 +9,8 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "plans", uniqueConstraints = @UniqueConstraint(
-        name = "uk_plan_couple_period_starts",
-        columnNames = {"couple_id", "period", "starts_on"}))
+        name = "uk_plan_couple_period_ends",
+        columnNames = {"couple_id", "period", "ends_on"}))
 public class Plan {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

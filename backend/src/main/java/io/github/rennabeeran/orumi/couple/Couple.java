@@ -2,6 +2,8 @@ package io.github.rennabeeran.orumi.couple;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.DayOfWeek;
 import java.time.Instant;
 
 @Entity
@@ -15,6 +17,10 @@ public class Couple {
     @Column(nullable = false)
     private CoupleStatus status = CoupleStatus.PENDING;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private DayOfWeek weekStartsOn = DayOfWeek.MONDAY;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
@@ -27,6 +33,10 @@ public class Couple {
 
     public CoupleStatus getStatus() {
         return status;
+    }
+
+    public DayOfWeek getWeekStartsOn() {
+        return weekStartsOn;
     }
 
     public Instant getCreatedAt() {
