@@ -13,7 +13,7 @@ public class CoupleService {
 
     public Couple getCoupleOf(Long userId){
         return memberRepository.findByUserId(userId)
-                .orElseThrow(() -> new IllegalStateException("User is not in a couple"))
+                .orElseThrow(NotInCoupleException::new)
                 .getCouple();
     }
 }

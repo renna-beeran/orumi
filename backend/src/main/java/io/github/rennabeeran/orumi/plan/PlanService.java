@@ -27,7 +27,7 @@ public class PlanService {
         LocalDate endsOn = calculateEnd(request.period(), request.startsOn(), couple.getWeekStartsOn());
 
         if(planRepository.existsByCoupleIdAndPeriodAndEndsOn(couple.getId(), request.period(), endsOn)){
-            throw new IllegalStateException("This plan already exists");
+            throw new PlanAlreadyExistsException(request.period());
         }
 
         return planRepository.save(new Plan(couple, request.period(), request.startsOn(), endsOn));
