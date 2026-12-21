@@ -1,7 +1,10 @@
 package io.github.rennabeeran.orumi.plan;
 
+import io.github.rennabeeran.orumi.auth.User;
+import io.github.rennabeeran.orumi.common.error.BadRequestException;
 import io.github.rennabeeran.orumi.couple.Couple;
 import io.github.rennabeeran.orumi.couple.CoupleService;
+import io.github.rennabeeran.orumi.plan.dto.AddItemRequest;
 import io.github.rennabeeran.orumi.plan.dto.CreatePlanRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,10 +17,12 @@ import java.time.temporal.TemporalAdjusters;
 public class PlanService {
 
     private final PlanRepository planRepository;
+    private final PlanItemRepository planItemRepository;
     private final CoupleService coupleService;
 
-    public PlanService(PlanRepository planRepository, CoupleService coupleService){
+    public PlanService(PlanRepository planRepository, PlanItemRepository planItemRepository, CoupleService coupleService){
         this.planRepository = planRepository;
+        this.planItemRepository = planItemRepository;
         this.coupleService = coupleService;
     }
 
@@ -41,4 +46,35 @@ public class PlanService {
         };
     }
 
+    @Transactional
+    public PlanItem addItem(Long userId, Long planId, AddItemRequest request){
+        Couple couple = coupleService.getCoupleOf(userId);
+
+        Plan plan = planRepository.findByIdAndCoupleId(planId, couple.getId())
+                .orElseThrow(PlanNotFoundException::new);
+
+        if (plan.getClosedAt() != null) {
+            throw new PlanClosedException();
+        }
+
+        boolean hasOwner = request.ownerId() != null;
+        boolean hasMode = request.sharedMode() != null;
+        if (hasOwner == hasMode) {                                           // exactly one
+            throw new BadRequestException("OWNER_OR_SHARED",
+                    "Choose an owner, or make it shared with ANY or EACH.");
+        }
+
+        User owner = hasOwner ? coupleService.getMember(couple, request.ownerId()) : null;
+
+        boolean visible = request.visibleToPartner() == null || request.visibleToPartner();
+        if (!visible && (owner == null || !owner.getId().equals(userId))) {
+            throw new BadRequestException("PRIVATE_NOT_ALLOWED",
+                    "Only the owner can make an item private.");
+        }
+
+        return planItemRepository.save(new PlanItem(plan, owner, request.sharedMode(),
+                request.type(), request.title(), request.target(), request.unit(),
+                request.size(), visible));
+
+    }
 }

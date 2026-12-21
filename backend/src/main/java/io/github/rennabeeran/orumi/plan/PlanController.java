@@ -1,6 +1,8 @@
 package io.github.rennabeeran.orumi.plan;
 
+import io.github.rennabeeran.orumi.plan.dto.AddItemRequest;
 import io.github.rennabeeran.orumi.plan.dto.CreatePlanRequest;
+import io.github.rennabeeran.orumi.plan.dto.PlanItemResponse;
 import io.github.rennabeeran.orumi.plan.dto.PlanResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,5 +25,15 @@ public class PlanController {
 
         Plan plan = planService.createPlan(userId, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(PlanResponse.from(plan));
+    }
+
+    @PostMapping("/{planId}/items")
+    public ResponseEntity<PlanItemResponse> addItem(
+            @RequestHeader("X-User-Id") Long userId,
+            @PathVariable Long planId,
+            @Valid @RequestBody AddItemRequest request) {
+
+        PlanItem item = planService.addItem(userId, planId, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(PlanItemResponse.from(item));
     }
 }

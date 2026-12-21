@@ -45,12 +45,12 @@ public class PlanItem {
     private boolean excused = false;
 
     @Column(nullable = false)
-    private boolean visibleToPartner = true;
+    private boolean visibleToPartner;
 
     protected PlanItem() {}
 
     public PlanItem(Plan plan, User owner, SharedMode sharedMode, ItemType type,
-                    String title, BigDecimal target, String unit, ItemSize size) {
+                    String title, BigDecimal target, String unit, ItemSize size, boolean visibleToPartner) {
         this.plan = plan;
         this.owner = owner;
         this.sharedMode = sharedMode;
@@ -59,6 +59,7 @@ public class PlanItem {
         this.target = target;
         this.unit = unit;
         this.size = size;
+        this.visibleToPartner = visibleToPartner;
     }
 
     public Long getId() {
