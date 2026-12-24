@@ -9,4 +9,5 @@ public interface PlanRepository extends JpaRepository<Plan, Long> {
 
     boolean existsByCoupleIdAndPeriodAndEndsOn(Long coupleId, PlanPeriod period, LocalDate endsOn);
     Optional<Plan> findByIdAndCoupleId(Long id, Long coupleId);
+    Optional<Plan> findByCoupleIdAndPeriodAndEndsOn(Long coupleId, PlanPeriod period, LocalDate endsOn);
 }

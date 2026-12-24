@@ -4,14 +4,15 @@ import io.github.rennabeeran.orumi.auth.User;
 import io.github.rennabeeran.orumi.common.error.BadRequestException;
 import io.github.rennabeeran.orumi.couple.Couple;
 import io.github.rennabeeran.orumi.couple.CoupleService;
-import io.github.rennabeeran.orumi.plan.dto.AddItemRequest;
-import io.github.rennabeeran.orumi.plan.dto.CreatePlanRequest;
+import io.github.rennabeeran.orumi.plan.dto.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
+import java.util.List;
 
 @Service
 public class PlanService {
@@ -19,11 +20,14 @@ public class PlanService {
     private final PlanRepository planRepository;
     private final PlanItemRepository planItemRepository;
     private final CoupleService coupleService;
+    private final Clock clock;
 
-    public PlanService(PlanRepository planRepository, PlanItemRepository planItemRepository, CoupleService coupleService){
+    public PlanService(PlanRepository planRepository, PlanItemRepository planItemRepository,
+                       CoupleService coupleService, Clock clock){
         this.planRepository = planRepository;
         this.planItemRepository = planItemRepository;
         this.coupleService = coupleService;
+        this.clock = clock;
     }
 
     @Transactional
@@ -76,5 +80,22 @@ public class PlanService {
                 request.type(), request.title(), request.target(), request.unit(),
                 request.size(), visible));
 
+    }
+
+    @Transactional(readOnly = true)
+    public PlanBoardResponse getCurrentBoard(Long userId, PlanPeriod period) {
+        Couple couple = coupleService.getCoupleOf(userId);
+        LocalDate today = LocalDate.now(clock);
+        LocalDate endsOn = calculateEnd(period, today, couple.getWeekStartsOn());
+
+        Plan plan = planRepository.findByCoupleIdAndPeriodAndEndsOn(couple.getId(), period, endsOn)
+                .orElseThrow(PlanNotFoundException::new);
+
+        List<BoardItemResponse> items = planItemRepository.findByPlanIdOrderByIdAsc(plan.getId())
+                .stream()
+                .map(item -> BoardItemResponse.from(item, userId))
+                .toList();
+
+        return new PlanBoardResponse(PlanResponse.from(plan), items);
     }
 }

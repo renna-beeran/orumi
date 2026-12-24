@@ -1,9 +1,6 @@
 package io.github.rennabeeran.orumi.plan;
 
-import io.github.rennabeeran.orumi.plan.dto.AddItemRequest;
-import io.github.rennabeeran.orumi.plan.dto.CreatePlanRequest;
-import io.github.rennabeeran.orumi.plan.dto.PlanItemResponse;
-import io.github.rennabeeran.orumi.plan.dto.PlanResponse;
+import io.github.rennabeeran.orumi.plan.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,5 +32,12 @@ public class PlanController {
 
         PlanItem item = planService.addItem(userId, planId, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(PlanItemResponse.from(item));
+    }
+
+    @GetMapping("/current")
+    public PlanBoardResponse current(
+            @RequestHeader("X-User-Id") Long userId,
+            @RequestParam PlanPeriod period) {
+        return planService.getCurrentBoard(userId, period);
     }
 }
